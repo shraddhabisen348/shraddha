@@ -1,0 +1,374 @@
+/* ============================================================
+   CINEMA SEAT SELECTOR — style.css
+   Dark cinema theme, fully responsive.
+   ============================================================ */
+
+/* ---------- CSS RESET & CUSTOM PROPERTIES ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Colour palette */
+  --bg-page:          #0d0d1a;   /* deep dark background            */
+  --bg-card:          #1a1a2e;   /* slightly lighter card background */
+  --bg-panel:         #16213e;   /* summary panel background         */
+  --accent:           #e94560;   /* brand red-pink accent            */
+  --text-primary:     #eaeaea;   /* main text                        */
+  --text-muted:       #7a7a9a;   /* secondary / muted text           */
+
+  /* Seat colours */
+  --seat-available-bg:    #1e4d2b;
+  --seat-available-border:#27ae60;
+  --seat-available-text:  #2ecc71;
+
+  --seat-selected-bg:     #1a3a6b;
+  --seat-selected-border: #2980b9;
+  --seat-selected-text:   #74b9ff;
+
+  --seat-booked-bg:       #2d2d2d;
+  --seat-booked-border:   #555;
+  --seat-booked-text:     #777;
+
+  /* Typography */
+  --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  /* Sizing */
+  --seat-size: 48px;
+  --seat-gap:  10px;
+}
+
+/* ---------- BASE ---------- */
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ---------- PAGE WRAPPER ---------- */
+.page-wrapper {
+  width: 100%;
+  max-width: 780px;
+  padding: 20px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ---------- HEADER ---------- */
+.site-header {
+  text-align: center;
+  padding-top: 10px;
+}
+
+.site-header h1 {
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  letter-spacing: 2px;
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(233, 69, 96, 0.4);
+}
+
+.tagline {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- MAIN CONTENT CARD ---------- */
+.main-content {
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ---------- SCREEN INDICATOR ---------- */
+.screen-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.screen {
+  width: 70%;
+  max-width: 400px;
+  background: linear-gradient(to bottom, #ffffff22, #ffffff08);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  text-align: center;
+  padding: 8px 0;
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  color: rgba(255,255,255,0.5);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Perspective "light spill" under the screen */
+.screen-shadow {
+  width: 80%;
+  max-width: 460px;
+  height: 10px;
+  background: radial-gradient(ellipse at center, rgba(255,255,220,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+/* ---------- SEAT GRID ---------- */
+.seat-grid {
+  display: grid;
+  /* 9 columns: 1 row-label + 8 seats */
+  grid-template-columns: 28px repeat(8, var(--seat-size));
+  gap: var(--seat-gap);
+  /* Centre the whole grid */
+  justify-content: center;
+}
+
+/* Row-label cells (A, B, C…) */
+.row-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  /* span full cell height so it lines up with the seat row */
+  height: var(--seat-size);
+}
+
+/* ---------- SEAT BUTTONS ---------- */
+.seat {
+  width: var(--seat-size);
+  height: var(--seat-size);
+  border-radius: 10px 10px 4px 4px; /* cinema-seat silhouette */
+  border: 2px solid transparent;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+  /* Remove browser default button styles */
+  outline: none;
+  /* Visually show focus for keyboard users */
+  position: relative;
+}
+
+.seat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* --- AVAILABLE state --- */
+.seat.available {
+  background-color: var(--seat-available-bg);
+  border-color: var(--seat-available-border);
+  color: var(--seat-available-text);
+}
+
+.seat.available:hover {
+  background-color: #27ae60;
+  color: #fff;
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 6px 18px rgba(39, 174, 96, 0.5);
+}
+
+/* --- SELECTED state --- */
+.seat.selected {
+  background-color: var(--seat-selected-bg);
+  border-color: var(--seat-selected-border);
+  color: var(--seat-selected-text);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(41, 128, 185, 0.5);
+}
+
+.seat.selected:hover {
+  background-color: #2471a3;
+  color: #fff;
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 8px 20px rgba(41, 128, 185, 0.6);
+}
+
+/* --- BOOKED state --- */
+.seat.booked {
+  background-color: var(--seat-booked-bg);
+  border-color: var(--seat-booked-border);
+  color: var(--seat-booked-text);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* disabled pseudo class for extra specificity */
+.seat:disabled {
+  cursor: not-allowed;
+  pointer-events: none; /* belt-and-suspenders: also block pointer events */
+}
+
+/* ---------- LEGEND ---------- */
+.legend {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Legend seats are smaller; reuse .seat styles via classes */
+.legend-seat {
+  width: 32px !important;
+  height: 32px !important;
+  font-size: 0.8rem !important;
+  pointer-events: none; /* not interactive */
+  border-radius: 7px 7px 3px 3px !important;
+}
+
+/* ---------- SUMMARY PANEL ---------- */
+.summary-panel {
+  width: 100%;
+  background: var(--bg-panel);
+  border-radius: 14px;
+  padding: 22px 24px;
+  border: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.summary-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding-bottom: 10px;
+}
+
+.summary-row:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.summary-label {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.summary-value {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: right;
+  word-break: break-word;
+  max-width: 60%;
+}
+
+/* Total row gets accent color */
+.total-row .summary-value {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+/* ---------- CLEAR BUTTON ---------- */
+.btn-clear {
+  margin-top: 4px;
+  padding: 12px 20px;
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.1s ease;
+  align-self: flex-end;
+  width: 100%;
+}
+
+.btn-clear:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-clear:active {
+  transform: translateY(0);
+}
+
+/* ---------- FOOTER ---------- */
+.site-footer {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   RESPONSIVE — mobile screens
+   ============================================================ */
+@media (max-width: 540px) {
+  :root {
+    --seat-size: 36px;
+    --seat-gap:  7px;
+  }
+
+  .seat-grid {
+    grid-template-columns: 22px repeat(8, var(--seat-size));
+  }
+
+  .row-label {
+    font-size: 0.7rem;
+    height: var(--seat-size);
+  }
+
+  .seat {
+    font-size: 0.75rem;
+    border-radius: 7px 7px 3px 3px;
+  }
+
+  .summary-panel {
+    padding: 18px 14px;
+  }
+
+  .screen {
+    width: 85%;
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --seat-size: 30px;
+    --seat-gap:  5px;
+  }
+
+  .seat {
+    font-size: 0.65rem;
+  }
+}

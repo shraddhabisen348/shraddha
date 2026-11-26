@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎬 Cinema Seat Selector</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== PAGE WRAPPER ===== -->
+  <div class="page-wrapper">
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header">
+      <h1>🎬 CineBook</h1>
+      <p class="tagline">Select your seats for tonight's show</p>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+      <!-- SCREEN INDICATOR -->
+      <div class="screen-wrap">
+        <div class="screen">SCREEN</div>
+        <div class="screen-shadow"></div>
+      </div>
+
+      <!-- SEAT GRID — seats are injected here by script.js -->
+      <div class="seat-grid" id="seat-grid" role="group" aria-label="Cinema seat map"></div>
+
+      <!-- LEGEND -->
+      <div class="legend" aria-label="Seat legend">
+        <div class="legend-item">
+          <button class="seat legend-seat available" aria-label="Available seat example" tabindex="-1">○</button>
+          <span>Available</span>
+        </div>
+        <div class="legend-item">
+          <button class="seat legend-seat selected" aria-label="Selected seat example" tabindex="-1">✓</button>
+          <span>Selected</span>
+        </div>
+        <div class="legend-item">
+          <button class="seat legend-seat booked" disabled aria-label="Booked seat example" tabindex="-1">✕</button>
+          <span>Booked</span>
+        </div>
+      </div>
+
+      <!-- BOOKING SUMMARY PANEL -->
+      <section class="summary-panel" aria-live="polite" aria-label="Booking summary">
+        <h2 class="summary-title">Booking Summary</h2>
+
+        <div class="summary-row">
+          <span class="summary-label">Selected Seats:</span>
+          <span class="summary-value" id="selected-seats-list">No seats selected</span>
+        </div>
+
+        <div class="summary-row">
+          <span class="summary-label">Number of Seats:</span>
+          <span class="summary-value" id="seat-count">0</span>
+        </div>
+
+        <div class="summary-row total-row">
+          <span class="summary-label">Total Price:</span>
+          <span class="summary-value" id="total-price">Rs. 0</span>
+        </div>
+
+        <!-- CLEAR SELECTION BUTTON -->
+        <button class="btn-clear" id="btn-clear" onclick="clearSelection()">
+          ✖ Clear Selection
+        </button>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <p>Ticket price: Rs. 200 per seat &nbsp;|&nbsp; 6 rows (A–F) × 8 seats</p>
+    </footer>
+
+  </div><!-- end .page-wrapper -->
+
+  <!-- Link JavaScript AFTER HTML so the DOM is ready -->
+  <script src="script.js"></script>
+</body>
+</html>
